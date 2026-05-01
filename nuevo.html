@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuevo distrito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root {
+        --bg-main: #09090b;
+        --bg-card: #121215;
+        --bg-elevated: #1c1c21;
+        --primary: #3b82f6;
+        --primary-hover: #2563eb;
+        --text-main: #fafafa;
+        --text-muted: #a1a1aa;
+        --border: #27272a;
+        --danger: #ef4444;
+        --radius-lg: 12px;
+        --radius-md: 8px;
+        --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font);
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+      }
+
+      .panel {
+        width: 100%;
+        max-width: 480px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        padding: 2.5rem;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.875rem;
+        margin-bottom: 2rem;
+        transition: color 0.2s;
+      }
+
+      .back-link:hover {
+        color: var(--text-main);
+      }
+
+      h1 {
+        font-size: 1.875rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin-bottom: 0.5rem;
+      }
+
+      .subtitle {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        margin-bottom: 2rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+      }
+
+      .input {
+        width: 100%;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.75rem 1rem;
+        color: var(--text-main);
+        font-family: inherit;
+        font-size: 0.875rem;
+        transition: all 0.2s;
+      }
+
+      .input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+      }
+
+      .input.is-invalid {
+        border-color: var(--danger);
+      }
+
+      .error-msg {
+        font-size: 0.75rem;
+        color: var(--danger);
+        margin-top: 0.375rem;
+        min-height: 1.125rem;
+      }
+
+      .actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .btn {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        border-radius: var(--radius-md);
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+        text-decoration: none;
+        font-family: inherit;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .btn-outline {
+        background: transparent;
+        border-color: var(--border);
+        color: var(--text-main);
+      }
+
+      .btn-outline:hover {
+        background: var(--bg-elevated);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <a class="back-link" href="/index.html">
+        <i data-lucide="arrow-left" style="width: 16px;"></i>
+        Volver al listado
+      </a>
+      <h1>Nuevo Distrito</h1>
+      <p class="subtitle">Registra una nueva jurisdicción en el sistema administrativo.</p>
+
+      <form id="form">
+        <div class="form-group">
+          <label for="nom_dis">Nombre oficial</label>
+          <input
+            type="text"
+            id="nom_dis"
+            name="nom_dis"
+            class="input"
+            placeholder="Ej. Miraflores"
+            autocomplete="off"
+            required
+          />
+          <div class="error-msg" id="err-nom" aria-live="polite"></div>
+        </div>
+        <div class="form-group">
+          <label for="cod_postal">Código postal</label>
+          <input
+            type="text"
+            id="cod_postal"
+            name="cod_postal"
+            class="input"
+            placeholder="Ej. 15074"
+            autocomplete="off"
+            required
+          />
+          <div class="error-msg" id="err-cp" aria-live="polite"></div>
+        </div>
+        <div class="form-group">
+          <label for="alcalde">Alcalde asignado (Opcional)</label>
+          <input
+            type="text"
+            id="alcalde"
+            name="alcalde"
+            class="input"
+            placeholder="Nombre completo del alcalde"
+            autocomplete="off"
+          />
+        </div>
+        <div class="error-msg" id="form-error"></div>
+        <div class="actions">
+          <a class="btn btn-outline" href="/index.html">Cancelar</a>
+          <button type="submit" class="btn btn-primary" id="submit">
+            <i data-lucide="save" style="width: 16px;"></i>
+            Guardar Distrito
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script type="module">
+      import { create } from '/src/api.js';
+
+      const form = document.getElementById('form');
+      const nomInput = document.getElementById('nom_dis');
+      const cpInput = document.getElementById('cod_postal');
+      const alcaldeInput = document.getElementById('alcalde');
+      const errNom = document.getElementById('err-nom');
+      const errCp = document.getElementById('err-cp');
+      const formError = document.getElementById('form-error');
+      const submitBtn = document.getElementById('submit');
+
+      // Initialize icons
+      lucide.createIcons();
+
+      function clearErrors() {
+        errNom.textContent = '';
+        errCp.textContent = '';
+        formError.textContent = '';
+        nomInput.classList.remove('is-invalid');
+        cpInput.classList.remove('is-invalid');
+      }
+
+      function validate() {
+        clearErrors();
+        let ok = true;
+        if (!nomInput.value.trim()) {
+          errNom.textContent = 'El nombre oficial es requerido';
+          nomInput.classList.add('is-invalid');
+          ok = false;
+        }
+        if (!cpInput.value.trim()) {
+          errCp.textContent = 'El código postal es requerido';
+          cpInput.classList.add('is-invalid');
+          ok = false;
+        }
+        return ok;
+      }
+
+      form.onsubmit = async (ev) => {
+        ev.preventDefault();
+        if (!validate()) return;
+
+        submitBtn.disabled = true;
+        try {
+          await create({
+            nom_dis: nomInput.value.trim(),
+            cod_postal: cpInput.value.trim(),
+            alcalde: alcaldeInput.value.trim() || 'No asignado'
+          });
+          window.location.href = '/index.html';
+        } catch (e) {
+          formError.textContent = e.message || 'Error al procesar el registro';
+          submitBtn.disabled = false;
+        }
+      };
+    </script>
+  </body>
+</html>
+  </body>
+</html>

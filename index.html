@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Distritos — Administración</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root {
+        --bg-main: #09090b;
+        --bg-card: #121215;
+        --bg-elevated: #1c1c21;
+        --primary: #3b82f6;
+        --primary-hover: #2563eb;
+        --text-main: #fafafa;
+        --text-muted: #a1a1aa;
+        --border: #27272a;
+        --danger: #ef4444;
+        --success: #22c55e;
+        --radius-lg: 12px;
+        --radius-md: 8px;
+        --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font);
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+        gap: 2rem;
+      }
+
+      .header-title h1 {
+        font-size: 2.25rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(to bottom right, #fff, #a1a1aa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .header-title p {
+        color: var(--text-muted);
+        font-size: 1rem;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .search-container {
+        position: relative;
+        width: 300px;
+      }
+
+      .search-container i {
+        position: absolute;
+        left: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        width: 18px;
+        height: 18px;
+      }
+
+      .input-search {
+        width: 100%;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        color: var(--text-main);
+        padding: 0.75rem 1rem 0.75rem 2.5rem;
+        border-radius: var(--radius-md);
+        font-size: 0.875rem;
+        transition: all 0.2s;
+      }
+
+      .input-search:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        border-radius: var(--radius-md);
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+        text-decoration: none;
+        font-family: inherit;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border-color: var(--border);
+        color: var(--text-main);
+      }
+
+      .btn-outline:hover {
+        background: var(--bg-elevated);
+        border-color: var(--text-muted);
+      }
+
+      .btn-danger {
+        color: var(--danger);
+        background: rgba(239, 68, 68, 0.1);
+      }
+
+      .btn-danger:hover {
+        background: var(--danger);
+        color: white;
+      }
+
+      .btn-sm {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+      }
+
+      .main-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+      }
+
+      .table-container {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th {
+        padding: 1rem 1.5rem;
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 1px solid var(--border);
+      }
+
+      td {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.875rem;
+        color: var(--text-main);
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr {
+        transition: background 0.2s;
+      }
+
+      tbody tr:hover {
+        background: rgba(255, 255, 255, 0.015);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.625rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        background: var(--bg-elevated);
+        color: var(--text-muted);
+      }
+
+      .badge-primary {
+        background: rgba(59, 130, 246, 0.1);
+        color: var(--primary);
+      }
+
+      .actions-cell {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem 1.5rem;
+        background: rgba(255, 255, 255, 0.01);
+        border-top: 1px solid var(--border);
+      }
+
+      .pagination-info {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+      }
+
+      .pagination-controls {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .page-btn {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-main);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .page-btn:hover:not(:disabled) {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .page-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .page-btn.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+      }
+
+      /* Modal */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+      }
+
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-content {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        width: 100%;
+        max-width: 480px;
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        transform: translateY(20px);
+        transition: all 0.3s;
+      }
+
+      .modal-overlay.active .modal-content {
+        transform: translateY(0);
+      }
+
+      .modal-header {
+        margin-bottom: 1.5rem;
+      }
+
+      .modal-header h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .form-group {
+        margin-bottom: 1.25rem;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+      }
+
+      .form-input {
+        width: 100%;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.75rem 1rem;
+        color: var(--text-main);
+        font-family: inherit;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      /* Toast */
+      .toast-container {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        z-index: 2000;
+      }
+
+      .toast {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        padding: 1rem 1.25rem;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        box-shadow: var(--shadow-md);
+        animation: slideIn 0.3s forwards;
+      }
+
+      @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+
+      .toast.success i { color: var(--success); }
+      .toast.error i { color: var(--danger); }
+
+      .loading-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 5rem;
+        color: var(--text-muted);
+      }
+
+      .spinner {
+        width: 32px;
+        height: 32px;
+        border: 3px solid rgba(59, 130, 246, 0.2);
+        border-top-color: var(--primary);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin-bottom: 1rem;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="header-title">
+          <h1>Distritos</h1>
+          <p>Gestión administrativa de jurisdicciones y alcaldías</p>
+        </div>
+        <div class="header-actions">
+          <div class="search-container">
+            <i data-lucide="search"></i>
+            <input
+              type="search"
+              id="search"
+              class="input-search"
+              placeholder="Buscar por nombre, código..."
+              autocomplete="off"
+            />
+          </div>
+          <a class="btn btn-primary" href="/nuevo.html">
+            <i data-lucide="plus"></i>
+            Nuevo Distrito
+          </a>
+        </div>
+      </header>
+
+      <div class="main-card">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre del Distrito</th>
+                <th>Código Postal</th>
+                <th>Alcalde en Funciones</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody">
+              <!-- Loading State -->
+              <tr>
+                <td colspan="5">
+                  <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Sincronizando datos...</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination" id="pagination" hidden>
+          <div class="pagination-info" id="page-info"></div>
+          <div class="pagination-controls">
+            <button class="page-btn" id="btn-first" title="Primera">
+              <i data-lucide="chevrons-left"></i>
+            </button>
+            <button class="page-btn" id="btn-prev" title="Anterior">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <div id="page-numbers" style="display: flex; gap: 0.25rem;"></div>
+            <button class="page-btn" id="btn-next" title="Siguiente">
+              <i data-lucide="chevron-right"></i>
+            </button>
+            <button class="page-btn" id="btn-last" title="Última">
+              <i data-lucide="chevrons-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="modal-backdrop">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Editar Distrito</h2>
+          <p style="color: var(--text-muted); font-size: 0.875rem;">Actualiza la información oficial de la jurisdicción.</p>
+        </div>
+        <form id="edit-form">
+          <input type="hidden" id="edit-id" />
+          <div class="form-group">
+            <label for="edit-nom">Nombre oficial</label>
+            <input type="text" id="edit-nom" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-cp">Código postal</label>
+            <input type="text" id="edit-cp" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-alcalde">Alcalde asignado</label>
+            <input type="text" id="edit-alcalde" class="form-input" />
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" id="modal-cancel">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toasts"></div>
+
+    <script type="module">
+      import { getAll, getById, update, remove } from '/src/api.js';
+
+      const LIMIT = 10;
+      let currentPage = 1;
+      let totalPages = 0;
+      let searchDebounceTimer = null;
+      let lastSearch = '';
+
+      const tbody = document.getElementById('tbody');
+      const searchInput = document.getElementById('search');
+      const paginationEl = document.getElementById('pagination');
+      const pageInfo = document.getElementById('page-info');
+      const btnFirst = document.getElementById('btn-first');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnLast = document.getElementById('btn-last');
+      const pageNumbersEl = document.getElementById('page-numbers');
+
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const editForm = document.getElementById('edit-form');
+      const editId = document.getElementById('edit-id');
+      const editNom = document.getElementById('edit-nom');
+      const editCp = document.getElementById('edit-cp');
+      const editAlcalde = document.getElementById('edit-alcalde');
+      const modalCancel = document.getElementById('modal-cancel');
+      const toastsEl = document.getElementById('toasts');
+
+      function showToast(message, type = 'success') {
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        const icon = type === 'success' ? 'check-circle' : 'alert-circle';
+        el.innerHTML = `
+          <i data-lucide="${icon}"></i>
+          <span>${message}</span>
+        `;
+        toastsEl.appendChild(el);
+        lucide.createIcons();
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateX(20px)';
+          el.style.transition = 'all 0.3s';
+          setTimeout(() => el.remove(), 300);
+        }, 3000);
+      }
+
+      function setLoading() {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5">
+              <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Cargando información...</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        paginationEl.hidden = true;
+      }
+
+      function renderRows(data) {
+        if (!data.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5">
+                <div class="loading-state">
+                  <i data-lucide="database-zap" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
+                  <p>No se encontraron registros en esta búsqueda.</p>
+                </div>
+              </td>
+            </tr>
+          `;
+          lucide.createIcons();
+          return;
+        }
+        tbody.innerHTML = '';
+        for (const row of data) {
+          const tr = document.createElement('tr');
+          const alcaldeClass = row.alcalde && row.alcalde !== 'No asignado' ? 'badge-primary' : '';
+          tr.innerHTML = `
+            <td style="font-family: monospace; color: var(--text-muted);">#${row.id_dis}</td>
+            <td style="font-weight: 600;">${escapeHtml(row.nom_dis)}</td>
+            <td><span class="badge">${escapeHtml(row.cod_postal)}</span></td>
+            <td><span class="badge ${alcaldeClass}">${escapeHtml(row.alcalde || 'No asignado')}</span></td>
+            <td>
+              <div class="actions-cell">
+                <button class="btn btn-outline btn-sm" data-action="edit" data-id="${row.id_dis}">
+                  <i data-lucide="edit-3" style="width: 14px;"></i>
+                  Editar
+                </button>
+                <button class="btn btn-danger btn-sm" data-action="delete" data-id="${row.id_dis}">
+                  <i data-lucide="trash-2" style="width: 14px;"></i>
+                </button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        }
+        lucide.createIcons();
+      }
+
+      function escapeHtml(s) {
+        const d = document.createElement('div');
+        d.textContent = s;
+        return d.innerHTML;
+      }
+
+      function renderPagination(page, total, pages) {
+        totalPages = pages;
+        paginationEl.hidden = total === 0;
+        if (total === 0) return;
+
+        pageInfo.innerHTML = `Mostrando <b>${total}</b> resultados en <b>${pages}</b> páginas`;
+
+        btnFirst.disabled = page <= 1;
+        btnPrev.disabled = page <= 1;
+        btnNext.disabled = page >= pages;
+        btnLast.disabled = page >= pages;
+
+        pageNumbersEl.innerHTML = '';
+        const windowSize = 3;
+        let start = Math.max(1, page - 1);
+        let end = Math.min(pages, start + windowSize - 1);
+        
+        if (end - start + 1 < windowSize) {
+          start = Math.max(1, end - windowSize + 1);
+        }
+
+        for (let p = start; p <= end; p++) {
+          const b = document.createElement('button');
+          b.className = `page-btn ${p === page ? 'active' : ''}`;
+          b.textContent = p;
+          b.onclick = () => {
+            currentPage = p;
+            load();
+          };
+          pageNumbersEl.appendChild(b);
+        }
+      }
+
+      async function load() {
+        setLoading();
+        try {
+          const res = await getAll({
+            page: currentPage,
+            limit: LIMIT,
+            search: lastSearch,
+          });
+          renderRows(res.data || []);
+          renderPagination(res.page, res.total, res.totalPages);
+          paginationEl.hidden = false;
+        } catch (e) {
+          tbody.innerHTML = `<tr><td colspan="5"><div class="loading-state"><p style="color: var(--danger)">${escapeHtml(e.message)}</p></div></td></tr>`;
+          showToast(e.message, 'error');
+        }
+      }
+
+      searchInput.addEventListener('input', () => {
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => {
+          lastSearch = searchInput.value.trim();
+          currentPage = 1;
+          load();
+        }, 400);
+      });
+
+      btnFirst.onclick = () => { currentPage = 1; load(); };
+      btnPrev.onclick = () => { currentPage = Math.max(1, currentPage - 1); load(); };
+      btnNext.onclick = () => { currentPage = Math.min(totalPages, currentPage + 1); load(); };
+      btnLast.onclick = () => { currentPage = totalPages; load(); };
+
+      tbody.addEventListener('click', async (ev) => {
+        const btn = ev.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+
+        if (action === 'edit') {
+          try {
+            const row = await getById(id);
+            editId.value = row.id_dis;
+            editNom.value = row.nom_dis || '';
+            editCp.value = row.cod_postal || '';
+            editAlcalde.value = row.alcalde || '';
+            modalBackdrop.classList.add('active');
+          } catch (e) {
+            showToast(e.message, 'error');
+          }
+        }
+
+        if (action === 'delete') {
+          if (!confirm('¿Estás seguro de eliminar este distrito?')) return;
+          try {
+            await remove(id);
+            showToast('Registro eliminado con éxito');
+            load();
+          } catch (e) {
+            showToast(e.message, 'error');
+          }
+        }
+      });
+
+      modalCancel.onclick = () => modalBackdrop.classList.remove('active');
+      
+      editForm.onsubmit = async (ev) => {
+        ev.preventDefault();
+        const data = {
+          nom_dis: editNom.value.trim(),
+          cod_postal: editCp.value.trim(),
+          alcalde: editAlcalde.value.trim()
+        };
+        try {
+          await update(editId.value, data);
+          showToast('Información actualizada');
+          modalBackdrop.classList.remove('active');
+          load();
+        } catch (e) {
+          showToast(e.message, 'error');
+        }
+      };
+
+      // Initial icons
+      lucide.createIcons();
+      load();
+    </script>
+  </body>
+</html>
+  </body>
+</html>
